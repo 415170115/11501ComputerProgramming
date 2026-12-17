@@ -45,6 +45,23 @@ def todo():
         todos=todos
     )
 
+@app.route("/update/<int:id>", methods=["POST"])
+def update_todo(id):
+
+    todo = Todo.query.get(id)
+
+    if todo:
+
+        new_content = request.form.get("content")
+
+        if new_content:
+
+            todo.content = new_content
+
+            db.session.commit()
+
+    return redirect("/todo")
+
 @app.route("/add", methods=["POST"])
 def add_todo():
 
