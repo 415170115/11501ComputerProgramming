@@ -1,1 +1,4 @@
-# 115Thur2-4.1
+```powershell
+Set-ExecutionPolicy -Scope Process 
+-ExecutionPolicy RemoeSiged
+```
